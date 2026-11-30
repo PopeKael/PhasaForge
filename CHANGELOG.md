@@ -1,5 +1,12 @@
 # Changelog
 
+# 1.0.1 — Steampunk Edition
+
+- Add the artwork-based MachineGlass-family presentation skin with brass frames, copper pipework, gears, lamps, and layered chassis artwork.
+- Align the live learning panels and controls to the graphical openings, refine tab placement, and expand the fixed window to 800 × 600 while preserving the existing workflow.
+- Keep Setup unskinned and preserve Thai analysis, translation, playback, and Practice behavior.
+- Update the presentation layout checks to exercise real Thai text across Meaning, Words, and Practice, including short and long passage scrolling.
+
 # 1.0.0 — first deployment-testing release
 
 - Promote the accepted 0.6.5 segmentation, combining-mark, tone parsing, history refresh, and MMS playback corrections.

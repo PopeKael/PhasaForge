@@ -1,6 +1,6 @@
 # Dependencies, licenses and reuse
 
-## 1.0.0 deployment dependency check
+## 1.0.1 release dependency check
 
 | External runtime/data | Bundled? | Requirement and deployment behavior |
 |---|---|---|
@@ -8,7 +8,7 @@
 | PyTorch (`torch`), Transformers, NumPy | No | Required by the MMS worker. The validation machine had Python 3.12.0, `torch 2.12.0+rocm7.14.0`, `transformers 5.12.1`, and `numpy 2.4.6`; the app forces CPU inference. A clean Windows install must supply compatible packages before MMS can initialize. |
 | `facebook/mms-tts-tha` model weights | No | Stored in PhasaForge's Hugging Face cache. Automatic background preparation uses local files only. Download occurs only through the explicit **Download + test local Thai voice** action. The model is CC BY-NC 4.0; commercial use is not permitted under that license. |
 | Microsoft Edge WebView2 Runtime | No | Tauri's Windows desktop webview prerequisite. It must be present on the target Windows machine. |
-| `@tauri-apps/plugin-updater` 2.14.1 and `tauri-plugin-updater` 2.x | Package dependency | Registers Tauri's updater API and signed-artifact validation. Version 1.0.0 makes no update request and does not install updates. See `docs/UPDATES.md`. |
+| `@tauri-apps/plugin-updater` 2.14.1 and `tauri-plugin-updater` 2.x | Package dependency | Registers Tauri's updater API and signed-artifact validation. Version 1.0.1 makes no update request and does not install updates. See `docs/UPDATES.md`. |
 
 The installer is not self-contained for MMS. The installed-executable warm-up test on this development machine proves that its existing Python packages and cached model initialize; it does not prove a clean machine can synthesize until Python, packages, and the model are installed.
 

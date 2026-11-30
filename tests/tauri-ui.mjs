@@ -74,7 +74,7 @@ try {
   });
   cdp = await connect(targets.webSocketDebuggerUrl);
   await cdp.call("Page.enable");
-  await cdp.call("Emulation.setDeviceMetricsOverride", { width: 640, height: 480, deviceScaleFactor: 1, mobile: false });
+  await cdp.call("Emulation.setDeviceMetricsOverride", { width: 800, height: 600, deviceScaleFactor: 1, mobile: false });
   const evaluate = async expression => {
     const out = await cdp.call("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
     if (out.exceptionDetails) throw new Error(out.exceptionDetails.exception?.description ?? out.exceptionDetails.text);
@@ -92,14 +92,14 @@ try {
   assert.match(word, /vegetable/i); assert.match(word, /pàk/i); assert.match(word, /low tone/i);
   const voices = await evaluate("window.__TAURI_INTERNALS__.invoke('list_thai_voices')");
   const voiceUi = await evaluate("({choices:[...document.querySelector('#voice-select').options].map(o=>o.text),note:document.querySelector('#voice-note').textContent})");
-  const output = join(root, "release-artifacts", "0.3.0", "ui-verification"); await mkdir(output, { recursive: true });
+  const output = join(root, "release-artifacts", "1.0.1", "ui-check-tauri"); await mkdir(output, { recursive: true });
   const capture = async name => { const shot = await cdp.call("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }); await writeFile(join(output, name), Buffer.from(shot.data, "base64")); };
-  await capture("tauri-words-640x480.png");
+  await capture("tauri-words-800x600.png");
   await evaluate("document.querySelector('#settings-toggle').click()");
   await waitFor(async () => (await evaluate("[...document.querySelector('#translation-model').options].some(o=>o.value==='qwen3.8-27b-ud-iq3-xxs:ctx32k')")) === true);
   const settings = await evaluate("({hidden:document.querySelector('#settings-view').hidden,scroll:document.querySelector('#settings-view').scrollHeight>document.querySelector('#settings-view').clientHeight,scrollHeight:document.querySelector('#settings-view').scrollHeight,clientHeight:document.querySelector('#settings-view').clientHeight,width:document.querySelector('#app').getBoundingClientRect().width,height:document.querySelector('#app').getBoundingClientRect().height})");
-  assert.equal(settings.hidden, false); assert.equal(settings.scroll, true); assert.equal(settings.width, 640); assert.equal(settings.height, 480);
-  await capture("tauri-settings-640x480.png");
+  assert.equal(settings.hidden, false); assert.equal(settings.scroll, true); assert.equal(settings.width, 800); assert.equal(settings.height, 600);
+  await capture("tauri-settings-800x600.png");
   await evaluate("document.querySelector('#test-offline').click()");
   await waitFor(async () => (await evaluate("document.querySelector('#engine-test-status').textContent"))?.startsWith("Passed"));
   await evaluate("(() => {document.querySelector('#model-download-name').value='qwen3.5:4b';document.querySelector('#pull-model').click();return true;})()");
@@ -139,10 +139,10 @@ try {
   const diagnosticLog = await findFile(testAppData, "hotkey.log");
   assert.ok(diagnosticLog, `startup should write the privacy-safe diagnostic log under app data; found files: ${JSON.stringify(await listFiles(scratch))}`);
   const diagnosticText = await readFile(diagnosticLog, "utf8");
-  assert.ok(diagnosticText.includes("app.start version=0.3.0"));
+  assert.ok(diagnosticText.includes("app.start version=1.0.1"));
   assert.doesNotMatch(diagnosticText, new RegExp(sample));
-  await capture("tauri-translation-640x480.png");
-  console.log(JSON.stringify({ size: "640×480", sample: analysis, clickedWord: word, engineTest: await evaluate("document.querySelector('#engine-test-status').textContent"), modelPullStatus, references, unfamiliarTranslation, localSpeech: speech, localWordSpeech: wordSpeech, wordPlayButton, mutedPlayback, settings, installedThaiWinRtVoices: voices.length, voiceUi, diagnosticLog, screenshots: output }, null, 2));
+  await capture("tauri-translation-800x600.png");
+  console.log(JSON.stringify({ size: "800×600", sample: analysis, clickedWord: word, engineTest: await evaluate("document.querySelector('#engine-test-status').textContent"), modelPullStatus, references, unfamiliarTranslation, localSpeech: speech, localWordSpeech: wordSpeech, wordPlayButton, mutedPlayback, settings, installedThaiWinRtVoices: voices.length, voiceUi, diagnosticLog, screenshots: output }, null, 2));
 } finally {
   cdp?.close();
   const killer = spawn("taskkill.exe", ["/PID", String(processUnderTest.pid), "/T", "/F"], { windowsHide: true, stdio: "ignore" });

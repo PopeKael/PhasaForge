@@ -38,4 +38,4 @@ The Windows sign-in option uses the Tauri autostart plugin, is scoped to the cur
 
 ## Updates
 
-Version 1.0.0 includes Tauri updater configuration and a signing foundation, but does not check for, download, or install updates. The private signing key stays outside Git. See [UPDATES.md](UPDATES.md) for the remaining requirements before a 1.0.0 → 1.0.1 test.
+Version 1.0.1 includes Tauri updater configuration and signed-artifact build support, but does not check for, download, or install updates; installations remain manual from the release page. The private signing key stays outside Git. See [UPDATES.md](UPDATES.md) before enabling an updater workflow in a future release.

@@ -2,7 +2,7 @@
 
 PhasaForge is a compact Windows app for studying Thai text. It turns a selected or pasted passage into sentence and word cards with learner readings, meanings, examples, and optional Thai speech.
 
-**Version 1.0.0 is a deployment-testing release.** It carries the accepted 0.6.5 segmentation, tone-parsing, and playback corrections. Installation and known limitations are documented in the [Windows guide](docs/INSTALLATION.md) and [acceptance record](docs/ACCEPTANCE_TESTS.md). Release changes are listed in the [changelog](CHANGELOG.md).
+**Version 1.0.1 — Steampunk Edition.** The presentation view now uses a layered, artwork-based MachineGlass-family skin, with brass mechanical frames, copper pipework, gears, and illuminated accents. Panel spacing and the 800 × 600 window are aligned to the chassis; Thai learning workflows remain unchanged. Installation and known limitations are documented in the [Windows guide](docs/INSTALLATION.md) and [acceptance record](docs/ACCEPTANCE_TESTS.md). Release changes are listed in the [changelog](CHANGELOG.md).
 
 ## What it does
 
@@ -34,7 +34,7 @@ For Thai speech, cached MMS starts in the background when selected. Automatic pr
 - MMS speech can sound weak at the start of isolated short words. Sentence context improves the onset. It remains under review for listening quality.
 - Azure translation has been verified only with an already-configured Windows account; first-run setup and credential isolation still need a clean Windows profile test.
 - Optional Thai recognition is a separate local install and transcribes after Stop; it does not provide live words or pronunciation scores.
-- The signed-update configuration is groundwork only. Version 1.0.0 does not check for or install updates. The 1.0.0 to 1.0.1 cycle still needs a reachable manifest, verified signing, and an installed-update test. See [UPDATES.md](docs/UPDATES.md).
+- The signed-update configuration remains groundwork only. Version 1.0.1 does not check for or install updates; obtain new versions from the release page. See [UPDATES.md](docs/UPDATES.md).
 
 ## Build and test
 

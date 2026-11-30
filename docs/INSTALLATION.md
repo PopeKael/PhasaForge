@@ -1,6 +1,6 @@
-# PhasaForge 1.0.0 Windows testing release
+# PhasaForge 1.0.1 — Steampunk Edition
 
-This guide covers the 1.0.0 testing build. Obtain the NSIS setup executable, MSI, or standalone `PhasaForge.exe` from the release location provided to you, then compare its SHA-256 with the accompanying `SHA256SUMS.txt` before running it. Do not assume an artifact is available until its release has been published.
+This guide covers the 1.0.1 release. Obtain the NSIS setup executable, MSI, or standalone `PhasaForge.exe` from the [PhasaForge v1.0.1 GitHub release](https://github.com/PopeKael/PhasaForge/releases/tag/v1.0.1), then compare its SHA-256 with the accompanying `SHA256SUMS.txt` before running it.
 
 ## What the installer includes
 
@@ -22,7 +22,7 @@ Choose one provider in **Settings → Translation provider**:
 - **Offline examples:** Uses bundled dictionary data and attributed examples without network requests. It does not generate new sentence translations.
 - **Local Ollama:** Install and run Ollama, install a translation model, select a model PhasaForge finds in the running local service, then Save. Requests go to the local Ollama endpoint; downloading a model requires an explicit user action.
 
-If this Windows account has no Azure key saved, PhasaForge reports that state and will not read another Windows account's credentials. Select Offline or Local Ollama, or enter your own Azure key and region. An HTTP 401 or 403 from Azure is reported as a key-or-region error in Settings; PhasaForge does not silently substitute another account's credential. Azure availability and credential error handling still require first-run acceptance on a clean Windows profile; see the [acceptance record](ACCEPTANCE_TESTS.md#version-100--deployment-acceptance).
+If this Windows account has no Azure key saved, PhasaForge reports that state and will not read another Windows account's credentials. Select Offline or Local Ollama, or enter your own Azure key and region. An HTTP 401 or 403 from Azure is reported as a key-or-region error in Settings; PhasaForge does not silently substitute another account's credential. Azure availability and credential error handling still require first-run acceptance on a clean Windows profile; see the [acceptance record](ACCEPTANCE_TESTS.md).
 
 ## Data and uninstall
 
@@ -30,4 +30,4 @@ Settings, the cached dictionary and corrections, translation cache, recordings, 
 
 The optional Windows sign-in setting is off by default. When enabled, it registers the installed executable for the current Windows account. Reinstall from the same installer channel and installation scope to retain that setting; the release acceptance record states whether both uninstallers removed an obsolete registration.
 
-See [Known limitations](ACCEPTANCE_TESTS.md#version-100--deployment-acceptance) and [update signing](UPDATES.md).
+See [Known limitations and release checks](ACCEPTANCE_TESTS.md) and [update signing](UPDATES.md).

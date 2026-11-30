@@ -1,5 +1,19 @@
 # Acceptance record
 
+## Version 1.0.1 — Steampunk Edition
+
+| Check | Result | Evidence and limit |
+|---|---|---|
+| Release scope | Passed | Reviewed the tracked diff: presentation artwork/layers, CSS layout and 800 × 600 window settings, screenshot/UI test updates, version metadata, and release documentation. No application logic or unrelated Thai character inspector files are included. |
+| Tracked frontend tests | Passed | 35/35 tracked `tests/*.test.mjs` tests passed, including the hidden Edge character hover test. The four untracked `(1)` inspector source/test files were excluded and left unchanged. |
+| Rust host | Passed | `cargo check --locked --manifest-path src-tauri/Cargo.toml`; `cargo test --locked --manifest-path src-tauri/Cargo.toml --lib`: 20/20. |
+| Production frontend build | Passed | `npm run build` completed TypeScript validation and Vite production bundling. |
+| Presentation layout | Passed | `npm run test:layout` ran an isolated 800 × 600 Tauri view with real Thai on Meaning, Words, and Practice. Short passage text fit without vertical scrolling; the long passage retained scrolling. Screenshots are in `release-artifacts/1.0.1/ui-check/`. |
+| Headless UI | Passed | `npm run test:ui:headless` verified the production presentation at 800 × 600 and scrollable Settings at 546 px viewport height. Screenshots are in `release-artifacts/1.0.1/ui-check-headless/`. |
+| Dedicated Tauri integration | Partial | `npm run test:ui:tauri` reached the unfamiliar-sentence translation check but timed out waiting for its expected local Ollama model response (`Local model output shown`) after 60 seconds. This additional local-provider check is not part of the Windows CI test workflow; the cause was not determined. |
+| Signed release packages | Passed | The documented signed release script produced the standalone executable (48,162,304 bytes), NSIS installer (14,528,612 bytes), MSI (19,718,144 bytes), and both updater signature files. `release-artifacts/1.0.1/SHA256SUMS.txt` lists SHA-256 for each downloadable binary/signature. |
+| Local NSIS install/uninstall | Not run | This Windows account already has PhasaForge 1.0.0 installed. The repository smoke script installs and then uninstalls from this account's default location, so running it here would remove that existing install. The tagged GitHub Actions workflow runs this smoke test on a clean runner. |
+
 ## Version 1.0.0 — deployment acceptance
 
 | Check | Result | Evidence and limit |

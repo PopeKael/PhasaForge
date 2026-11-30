@@ -75,7 +75,7 @@ try {
     return match?.webSocketDebuggerUrl && connect(match.webSocketDebuggerUrl);
   });
   await page.call("Page.enable");
-  await page.call("Emulation.setDeviceMetricsOverride", { width: 640, height: 480, deviceScaleFactor: 1, mobile: false });
+  await page.call("Emulation.setDeviceMetricsOverride", { width: 800, height: 600, deviceScaleFactor: 1, mobile: false });
   const evaluate = async expression => {
     const out = await page.call("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
     if (out.exceptionDetails) throw new Error(out.exceptionDetails.exception?.description ?? out.exceptionDetails.text);
@@ -83,16 +83,16 @@ try {
   };
   await waitFor(async () => await evaluate("document.readyState === 'complete' && document.querySelector('#app') !== null"));
   const home = await evaluate("({width:innerWidth,height:innerHeight,app:document.querySelector('#app').getBoundingClientRect().toJSON(),tab:document.querySelector('.tab.active').textContent.trim(),characters:!!document.querySelector('#characters-view')})");
-  assert.equal(home.width, 640); assert.equal(home.height, 480); assert.equal(home.tab, "Words");
+  assert.equal(home.width, 800); assert.equal(home.height, 600); assert.equal(home.tab, "Words");
   assert.equal(home.characters, false, "the retired Characters panel must not remain in the UI");
-  assert.ok(Math.abs(home.app.width - 640) < 1 && Math.abs(home.app.height - 480) < 1, "app shell should fit the 640×480 viewport");
-  const out = join(root, "release-artifacts", "0.2.2", "ui-verification"); await mkdir(out, { recursive: true });
+  assert.ok(Math.abs(home.app.width - 800) < 1 && Math.abs(home.app.height - 600) < 1, "app shell should fit the 800×600 viewport");
+  const out = join(root, "release-artifacts", "1.0.1", "ui-check-headless"); await mkdir(out, { recursive: true });
   const capture = async name => { const shot = await page.call("Page.captureScreenshot", { format: "png", captureBeyondViewport: false }); await writeFile(join(out, name), Buffer.from(shot.data, "base64")); };
-  await capture("words-640x480.png");
+  await capture("words-800x600.png");
   const settings = await evaluate("document.querySelector('#settings-toggle').click(); ({hidden:document.querySelector('#settings-view').hidden,scrollHeight:document.querySelector('#settings-view').scrollHeight,clientHeight:document.querySelector('#settings-view').clientHeight,provider:!!document.querySelector('#translation-provider'),test:!!document.querySelector('#test-offline')})");
   assert.equal(settings.hidden, false); assert.ok(settings.scrollHeight > settings.clientHeight, "Settings must scroll inside the fixed window"); assert.ok(settings.provider && settings.test);
-  await capture("settings-640x480.png");
-  console.log(JSON.stringify({ viewport: "640×480", home, settings: { scrollHeight: settings.scrollHeight, clientHeight: settings.clientHeight, provider: settings.provider, offlineTest: settings.test }, screenshots: out }, null, 2));
+  await capture("settings-800x600.png");
+  console.log(JSON.stringify({ viewport: "800×600", home, settings: { scrollHeight: settings.scrollHeight, clientHeight: settings.clientHeight, provider: settings.provider, offlineTest: settings.test }, screenshots: out }, null, 2));
   page.close();
 } finally {
   page?.close();
